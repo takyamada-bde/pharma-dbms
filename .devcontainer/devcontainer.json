@@ -2,13 +2,14 @@
   "name": "Pharma DBMS Development",
   "dockerComposeFile": ["../compose.yaml", "../compose.dev.yaml"],
   "service": "django",
-  "workspaceFolder": "/usr/src",
+  "workspaceFolder": "/app",
   
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
+        "ms-python.vscode-python-envs",
         "ms-python.debugpy",
         "ms-python.black-formatter",
         "charliermarsh.ruff",
@@ -22,11 +23,17 @@
         "esbenp.prettier-vscode"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "/opt/conda/envs/dbms-django-dev/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        },
+        "python.defaultInterpreterPath": "/opt/.venv/bin/python",
         "python.terminal.activateEnvironment": true,
-        "python.linting.enabled": true,
-        "python.linting.pylintEnabled": false,
-        "python.formatting.provider": "none",
+        "python-envs.defaultEnvManager": "ms-python.python:venv",
+        "python-envs.alwaysUseUv": true,
         "ruff.importStrategy": "fromEnvironment",
         "ruff.lint.args": ["--line-length=120"],
         "files.exclude": {
@@ -59,9 +66,7 @@
     }
   },
 
-  "postCreateCommand": "mamba run --name dbms-django-dev bash -c 'python manage.py makemigrations accounts && python manage.py migrate accounts && python manage.py migrate && python manage.py collectstatic --noinput'",
-
-  "postStartCommand": "bash -c 'source /opt/conda/etc/profile.d/conda.sh && conda activate dbms-django-dev'",
+  "postCreateCommand": "bash -lc 'cd /app && uv run python manage.py makemigrations accounts && uv run python manage.py migrate accounts && uv run python manage.py migrate && uv run python manage.py collectstatic --noinput'",
 
   "remoteEnv": {
     "TZ": "Asia/Tokyo"
