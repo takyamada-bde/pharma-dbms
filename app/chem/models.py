@@ -11,6 +11,9 @@ class Project(CustomBaseModel):
     class Meta:
         db_table = 'project'
 
+    def __str__(self):
+        return self.name
+
 
 class ProjectDescription(CustomBaseModel):
     project = models.OneToOneField(Project, on_delete=models.CASCADE, related_name='description')
@@ -20,6 +23,9 @@ class ProjectDescription(CustomBaseModel):
 
     class Meta:
         db_table = 'project_description'
+
+    def __str__(self):
+        return f'Description for {self.project.name}'
 
 
 class Compound(CustomBaseModel):
@@ -31,6 +37,9 @@ class Compound(CustomBaseModel):
     class Meta:
         db_table = 'compound'
 
+    def __str__(self):
+        return self.name
+
 
 class CompoundDescription(CustomBaseModel):
     compound = models.OneToOneField(Compound, on_delete=models.CASCADE, related_name='description')
@@ -40,3 +49,6 @@ class CompoundDescription(CustomBaseModel):
 
     class Meta:
         db_table = 'compound_description'
+
+    def __str__(self):
+        return f'Description for {self.compound.name}'
