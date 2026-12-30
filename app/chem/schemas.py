@@ -8,6 +8,7 @@ class ProjectIn(ModelSchema):
         model = Project
         fields = [
             'name',
+            'deleted_at',
         ]
 
 
@@ -28,6 +29,7 @@ class ProjectDescriptionIn(ModelSchema):
         fields = [
             'project',
             'body',
+            'deleted_at',
         ]
 
 
@@ -49,6 +51,7 @@ class CompoundIn(ModelSchema):
         fields = [
             'name',
             'project',
+            'deleted_at',
         ]
 
 
@@ -70,6 +73,7 @@ class CompoundDescriptionIn(ModelSchema):
         fields = [
             'compound',
             'body',
+            'deleted_at',
         ]
 
 
